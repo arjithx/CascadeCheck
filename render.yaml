@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: cascadecheck
+    runtime: python
+    plan: starter
+    numInstances: 1
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60 app:app
+    healthCheckPath: /health
+    disk:
+      name: cascade-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.18"
+      - key: CASCADE_DB
+        value: /var/data/cascade.sqlite3
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
