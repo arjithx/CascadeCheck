@@ -131,3 +131,7 @@ Run the suite from the project folder. The tests cover the formulas, paired simu
 | Windows PowerShell | `.\.venv\Scripts\python.exe -m pytest -q` |
 
 The site serves [Three.js 0.180.0](static/vendor/THREE-LICENSE.txt) locally under the MIT license. The variable fonts [Cormorant Garamond](static/fonts/cormorant-garamond-LICENSE.txt) and [Inter](static/fonts/inter-LICENSE.txt) come from `@fontsource-variable/cormorant-garamond` and `@fontsource-variable/inter` under the SIL Open Font License.
+
+## Research branch
+
+See [the held-out policy benchmark](BENCHMARK.md) for reproducible experiments, decision traces and limitations.
