@@ -14,7 +14,7 @@ from database import CapacityError, Store
 from formulas import budget_game
 from simulator import simulate, validate_settings, varied_tests
 
-LIMITS = {"read": 360, "run": 120, "predict": 120, "train": 6, "batch": 5}
+LIMITS = {"read": 360, "run": 120, "predict": 120, "train": 6, "batch": 5, "compare": 20}
 
 
 def json_object(*, empty=False):
@@ -95,6 +95,11 @@ def create_app(config=None):
         with store.connection() as conn:
             conn.execute("SELECT id FROM runs LIMIT 1")
         return jsonify(status="ok")
+
+    @app.post("/api/compare")
+    def compare():
+        from policy_lab import compare_cases
+        return jsonify(compare_cases(json_object()))
 
     @app.get("/api/game")
     def game():

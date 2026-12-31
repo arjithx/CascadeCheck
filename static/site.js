@@ -1,3 +1,4 @@
+import {policyLab} from './policy.js'
 import {icon} from './icons.js'
 import {diagram,mountGraph} from './network.js'
 import {testLab, modelLab} from './labs.js'
@@ -5,7 +6,7 @@ import {mechanisms,patterns,budget,quiz} from './activities.js'
 
 const $=s=>document.querySelector(s)
 const chapters=['Failure cascades','Services & dependencies','Retries, queues & fallback','Hidden dependencies',
-  'Failure patterns','The test budget','Test lab','Model lab','Limits & quiz']
+  'Failure patterns','The test budget','Test lab','Model lab','Limits & quiz','Policy lab']
 const pad=n=>String(n).padStart(2,'0')
 const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const prefs={reduce:systemMotion.matches,flat:false,haptic:true}
@@ -39,7 +40,7 @@ function feedback(){
 function announce(msg){$('#announce').textContent=msg}
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 $('#contents').innerHTML=chapters.map((t,i)=>`<a href="#${i+1}"><span>${pad(i+1)}</span>${t}${icon('right')}</a>`).join('')
-$('#progress').innerHTML='<i></i>'.repeat(9)
+$('#progress').innerHTML='<i></i>'.repeat(10)
 $('.skip').onclick=e=>{e.preventDefault();$('main').focus()}
 $('#chapters').onclick=()=>$('#toc').showModal()
 $('#settings').onclick=()=>$('#prefs').showModal()
@@ -48,9 +49,9 @@ document.querySelectorAll('dialog').forEach(d=>{
 })
 let page=1,cleanup
 function go(n){
-  if(n>=1&&n<=9)location.hash=String(n)
+  if(n>=1&&n<=10)location.hash=String(n)
 }
-$('#next').onclick=()=>go(page===9?1:page+1)
+$('#next').onclick=()=>go(page===10?1:page+1)
 $('#back').onclick=()=>go(page-1)
 document.addEventListener('click',e=>{if(e.target.closest('button,a'))feedback()})
 document.addEventListener('keydown',e=>{
@@ -131,28 +132,28 @@ function graphPage(el,label,n){
 function show(focus=true){
   cleanup?.()
   const n=Number(location.hash.slice(1))
-  page=Number.isInteger(n)&&n>=1&&n<=9?n:1
-  const tab=page===7?'test':page===8?'model':'learn'
+  page=Number.isInteger(n)&&n>=1&&n<=10?n:1
+  const tab=page===10?'policy':page===7?'test':page===8?'model':'learn'
   document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'))
   document.querySelectorAll('#contents a').forEach((a,i)=>a.setAttribute('aria-current',i===page-1?'page':'false'))
   $('#back').disabled=page===1
-  $('#next').innerHTML=(page===9?'Restart':'Next')+icon(page===9?'reset':'right')
+  $('#next').innerHTML=(page===10?'Restart':'Next')+icon(page===10?'reset':'right')
   $('#progress').setAttribute('aria-valuenow',page)
   document.querySelectorAll('#progress i').forEach((el,i)=>el.classList.toggle('done',i<page))
-  $('#page').innerHTML=`<b>${pad(page)}</b> / 09`
+  $('#page').innerHTML=`<b>${pad(page)}</b> / 10`
   const main=$('main')
   const view=document.createElement('div')
   view.className='view'
   main.replaceChildren(view)
   const label=`<div class="eyebrow"><span>Chapter ${pad(page)}</span><i></i>${chapters[page-1]}</div>`
-  const render={1:graphPage,2:graphPage,3:mechanisms,4:graphPage,5:patterns,6:budget,7:testLab,8:modelLab,9:quiz}[page]
+  const render={1:graphPage,2:graphPage,3:mechanisms,4:graphPage,5:patterns,6:budget,7:testLab,8:modelLab,9:quiz,10:policyLab}[page]
   cleanup=render(view,label,page)
   if(page!==1)document.title=chapters[page-1]+' · CascadeCheck'
   else document.title='CascadeCheck · Which Dependency, Which Check, at What Load?'
   if(focus){
     window.scrollTo(0,0)
     main.focus({preventScroll:true})
-    announce('Chapter '+page+' of 9. '+chapters[page-1])
+    announce('Chapter '+page+' of 10. '+chapters[page-1])
   }
 }
 window.addEventListener('hashchange',()=>{if(location.hash!=='#main')show()})

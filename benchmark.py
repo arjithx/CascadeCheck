@@ -101,21 +101,21 @@ class Planner:
             return self.risk(state)
         return self.expected(state, action, budget, policy)
 
-    def greedy(self):
+    def greedy(self, budget=BUDGET):
         return min(("ratio", "absolute"),
-                   key=lambda p: self.value(self.initial, BUDGET, p))
+                   key=lambda p: self.value(self.initial, budget, p))
 
-    def run(self, probes, policy, rng):
-        state, budget, trace = self.initial, BUDGET, []
+    def run(self, probes, policy, rng, limit=BUDGET):
+        state, budget, trace = self.initial, limit, []
         if policy == "greedy":
-            policy = self.greedy()
+            policy = self.greedy(limit)
         while (action := self.choose(state, budget, policy, rng)) is not None:
             i, j = action
             bit = probes[i][j]
             trace.append(f"{i+1}{'LH'[j]}={bit}")
             state = self.observe(state, action, bit)
             budget -= COST[j]
-        return self.predict(state), BUDGET-budget, " ".join(trace)
+        return self.predict(state), limit-budget, " ".join(trace)
 
 
 def interval(d, seed):

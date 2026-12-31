@@ -135,3 +135,9 @@ The site serves [Three.js 0.180.0](static/vendor/THREE-LICENSE.txt) locally unde
 ## Research branch
 
 See [the held-out policy benchmark](BENCHMARK.md) for reproducible experiments, decision traces and limitations.
+
+### Interactive Policy lab
+
+Start Flask as above and open [chapter 10](http://127.0.0.1:5089/#10), or choose **Chapters → Policy lab**. Select a workload band and a budget of 1–6 units. Press **Run all four**, then browse the cases to compare the order, cost and outcome of each check. The forecast table scrolls horizontally on phones.
+
+The server recomputes decisions on the frozen workloads in benchmark_results/workloads.csv and caches identical comparisons. Budget 4 reproduces the reported experiment. Other budgets are exploratory. POST /api/compare accepts a JSON object with band (light, moderate or elevated) and integer budget. The shared limit is 20 comparisons per minute. Comparisons do not change training records.
