@@ -131,7 +131,7 @@ function graphPage(el,label,n){
 }
 function show(focus=true){
   cleanup?.()
-  const n=Number(location.hash.slice(1))
+  const n=location.hash==='#10-results'?10:Number(location.hash.slice(1))
   page=Number.isInteger(n)&&n>=1&&n<=10?n:1
   const tab=page===10?'policy':page===7?'test':page===8?'model':'learn'
   document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'))

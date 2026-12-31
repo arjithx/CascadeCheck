@@ -143,3 +143,11 @@ Start Flask as above and open [chapter 10](http://127.0.0.1:5089/#10), or choose
 The server recomputes decisions on the frozen workloads in benchmark_results/workloads.csv and caches identical comparisons. Budget 4 reproduces the reported experiment. Other budgets are exploratory. POST /api/compare accepts a JSON object with band (light, moderate or elevated) and integer budget. The shared limit is 20 comparisons per minute. Comparisons do not change training records.
 
 **Live simulation** is the default in the website. Each click generates 25 new cases with four configurations each, using a fresh server seed. The 1,600 calibration configurations stay fixed. Each configuration has separate paired low, high and future simulations. All four policies share those outcomes and the same budget. The displayed seed can be replayed locally with policy_lab.simulate_live(band, budget, seed). No live cases are stored. **Benchmark replay** retains the original 500 cases. The API accepts an optional mode of live or benchmark and defaults to benchmark for existing clients.
+
+### 300-run results
+
+Open [Policy Lab → 300-run results](https://cascadecheck.onrender.com/#10-results). This view uses a fixed study of 100 independently seeded Live simulations in each of three bands at budget 4. The study was run locally with the simulator at commit 0d0b9c6. It is separate from the 500-case replay and does not change when visitors run new experiments.
+
+Choose a workload and toggle shared wins. Select a policy in either graph to compare it against a second policy. Ties count once for each first-place policy when shared wins are included. First-place rates use Wilson intervals. Mean Brier scores and paired differences use 20,000 bootstrap samples of 100 complete runs per workload. Intervals are conditional on the simulator and calibration settings.
+
+The dashboard reads static/study.json. CSV downloads under static/study contain the per-run scores and seeds, aggregate estimates and all paired comparisons. Tests in tests/test_study.py recompute the results and 95% intervals from the 300 recorded runs.

@@ -1,3 +1,4 @@
+import {studyView} from './study.js'
 import {icon} from './icons.js'
 
 const methods = {adaptive:'Adaptive', random:'Random', greedy:'Greedy', 'high-first':'High-load-first'}
@@ -15,8 +16,16 @@ function steps(trace) {
 }
 
 export function policyLab(el,label){
+  const studying=location.hash==='#10-results'
+  const views='<nav class="policy-views" aria-label="Policy Lab views">'+
+    '<a href="#10" aria-current="'+(studying?'false':'page')+'">Run policies</a>'+
+    '<a href="#10-results" aria-current="'+(studying?'page':'false')+'">'+icon('stack')+'300-run results</a></nav>'
+  if(studying){
+    studyView(el,label,views,methods)
+    return
+  }
   const find = q=>el.querySelector(q)
-  el.innerHTML = '<section class="policy"><div class="lab-title">'+label+
+  el.innerHTML = '<section class="policy"><div class="lab-title"><div class="study-heading">'+label+views+'</div>'+
     '<h1>Four policies, <em>one budget.</em></h1>'+
     '<p>Predict which of four simulated Checkout services will break during fresh high traffic. A low-load check costs 1 unit. A high-load check costs 3.</p></div>'+
     '<form class="panel policy-controls"><label>Mode<select name="mode"><option value="live">Live simulation</option><option value="benchmark">Benchmark replay</option></select></label><label>Low load · requests/s<select name="band">'+
